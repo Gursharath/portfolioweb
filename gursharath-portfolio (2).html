@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gursharath G V — Multi-Agent Systems &amp; Full-Stack Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-0:#080B14;
+  --bg-1:#0D1324;
+  --bg-2:#121B34;
+  --panel:rgba(255,255,255,0.04);
+  --panel-border:rgba(255,255,255,0.09);
+  --panel-hi:rgba(255,255,255,0.07);
+  --text-0:#EEF3F5;
+  --text-1:#B7C2D0;
+  --text-2:#7C889B;
+  --teal:#49E4C0;
+  --amber:#F5A93F;
+  --violet:#9B8CFF;
+  --rose:#F0678C;
+  --disp:'Space Grotesk',sans-serif;
+  --body:'Inter',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:
+    radial-gradient(ellipse 1200px 800px at 15% -10%, rgba(155,140,255,0.10), transparent 60%),
+    radial-gradient(ellipse 1000px 700px at 100% 10%, rgba(73,228,192,0.08), transparent 55%),
+    linear-gradient(180deg, var(--bg-0), var(--bg-1) 40%, var(--bg-2));
+  color:var(--text-0);
+  font-family:var(--body);
+  overflow-x:hidden;
+  cursor:none;
+}
+::selection{background:var(--teal);color:#03110D;}
+::-webkit-scrollbar{width:9px;}
+::-webkit-scrollbar-track{background:var(--bg-0);}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--teal),var(--violet));border-radius:10px;}
+
+a{color:inherit;text-decoration:none;}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:12.5px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--teal);
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--teal);opacity:.7;}
+
+/* ---------- custom cursor ---------- */
+.cursor-dot,.cursor-ring{
+  position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
+  border-radius:50%;transform:translate(-50%,-50%);
+}
+.cursor-dot{width:6px;height:6px;background:var(--teal);transition:opacity .2s;}
+.cursor-ring{width:34px;height:34px;border:1px solid rgba(73,228,192,0.5);transition:transform .15s ease-out,border-color .2s,width .2s,height .2s;}
+.cursor-ring.big{width:64px;height:64px;border-color:var(--amber);background:rgba(245,169,63,0.08);}
+@media(hover:none),(pointer:coarse){
+  .cursor-dot,.cursor-ring{display:none;}
+  body{cursor:auto;}
+}
+
+/* ---------- top progress bar ---------- */
+#progress{position:fixed;top:0;left:0;height:2.5px;background:linear-gradient(90deg,var(--teal),var(--violet),var(--amber));z-index:1000;width:0%;transition:width .1s linear;}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 5vw;
+  backdrop-filter:blur(14px);
+  background:linear-gradient(180deg, rgba(8,11,20,0.75), rgba(8,11,20,0));
+  transition:padding .3s ease, background .3s ease;
+}
+nav.scrolled{padding:14px 5vw;background:rgba(8,11,20,0.82);border-bottom:1px solid var(--panel-border);}
+.logo{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:.02em;display:flex;align-items:center;gap:9px;}
+.logo .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);animation:pulse-dot 2.4s ease-in-out infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.4);}}
+.navlinks{display:flex;gap:34px;font-family:var(--mono);font-size:13px;letter-spacing:.05em;}
+.navlinks a{color:var(--text-1);position:relative;padding:4px 0;transition:color .25s;}
+.navlinks a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--teal);transition:width .3s ease;}
+.navlinks a:hover{color:var(--text-0);}
+.navlinks a:hover::after{width:100%;}
+.navlinks a.active{color:var(--teal);}
+@media(max-width:820px){.navlinks{display:none;}}
+.btn-resume{
+  font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--bg-0);
+  background:linear-gradient(120deg,var(--teal),var(--violet));
+  padding:9px 18px;border-radius:20px;font-weight:600;
+  display:inline-flex;align-items:center;gap:7px;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;
+  border:1px solid transparent;
+}
+.btn-resume:hover{transform:translateY(-2px);box-shadow:0 10px 26px -8px rgba(73,228,192,.5);}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  padding:0 5vw;overflow:hidden;
+}
+#net-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.85;}
+.hero-inner{position:relative;z-index:2;max-width:760px;padding-top:70px;}
+.hero-inner .eyebrow{margin-bottom:26px;}
+.hero h1{
+  font-family:var(--disp);
+  font-weight:700;
+  font-size:clamp(42px,7vw,84px);
+  line-height:1.02;
+  letter-spacing:-0.02em;
+  background:linear-gradient(120deg,#fff 30%,var(--teal) 65%,var(--violet) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .role-line{
+  margin-top:22px;font-family:var(--mono);font-size:clamp(14px,2vw,18px);
+  color:var(--text-1);display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:28px;
+}
+.role-line .cursor-blink{display:inline-block;width:9px;height:1.1em;background:var(--amber);animation:blink 1s steps(1) infinite;vertical-align:-3px;}
+@keyframes blink{50%{opacity:0;}}
+.hero p.desc{margin-top:26px;max-width:560px;color:var(--text-1);font-size:16.5px;line-height:1.7;}
+.hero-cta{margin-top:40px;display:flex;gap:16px;flex-wrap:wrap;}
+.btn{
+  font-family:var(--mono);font-size:13px;letter-spacing:.04em;
+  padding:14px 26px;border-radius:3px;display:inline-flex;align-items:center;gap:10px;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background .25s, border-color .25s;
+  border:1px solid var(--panel-border);
+}
+.btn-primary{background:var(--teal);color:#03150F;font-weight:600;border-color:var(--teal);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 30px -8px rgba(73,228,192,.55);}
+.btn-ghost{background:var(--panel);color:var(--text-0);}
+.btn-ghost:hover{transform:translateY(-3px);border-color:var(--teal);background:var(--panel-hi);}
+.scroll-cue{position:absolute;bottom:38px;left:5vw;z-index:2;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;color:var(--text-2);letter-spacing:.12em;text-transform:uppercase;}
+.scroll-cue .line{width:1px;height:44px;background:linear-gradient(var(--teal),transparent);position:relative;overflow:hidden;}
+.scroll-cue .line::after{content:'';position:absolute;top:-44px;left:0;width:100%;height:44px;background:linear-gradient(var(--text-2),transparent);animation:scrolldown 1.8s ease-in-out infinite;}
+@keyframes scrolldown{0%{top:-44px;}100%{top:44px;}}
+
+/* ---------- section shell ---------- */
+section{position:relative;padding:130px 5vw;max-width:1360px;margin:0 auto;}
+.section-head{margin-bottom:56px;max-width:680px;}
+.section-head h2{font-family:var(--disp);font-size:clamp(30px,4vw,46px);font-weight:600;letter-spacing:-.01em;margin-top:14px;}
+.section-head .num{font-family:var(--mono);color:var(--text-2);font-size:13px;}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:60px;align-items:start;}
+.about-grid p{color:var(--text-1);font-size:16.5px;line-height:1.85;margin-bottom:18px;}
+.about-grid strong{color:var(--text-0);font-weight:600;}
+.info-card{
+  background:var(--panel);border:1px solid var(--panel-border);border-radius:6px;padding:28px 26px;
+  backdrop-filter:blur(10px);
+}
+.info-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px dashed var(--panel-border);font-size:14px;}
+.info-row:last-child{border-bottom:none;}
+.info-row span:first-child{color:var(--text-2);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;}
+.info-row span:last-child{color:var(--text-0);text-align:right;}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;}}
+
+/* ---------- skills ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.skill-card{
+  background:var(--panel);border:1px solid var(--panel-border);border-radius:8px;padding:26px 24px;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, background .3s;
+  position:relative;overflow:hidden;
+}
+.skill-card::before{
+  content:'';position:absolute;top:-40%;right:-40%;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,var(--accent,var(--teal)) 0%,transparent 70%);opacity:0;transition:opacity .4s;filter:blur(10px);
+}
+.skill-card:hover::before{opacity:.2;}
+.skill-card:hover{transform:translateY(-6px);border-color:var(--accent,var(--teal));}
+.skill-card h3{font-family:var(--disp);font-size:16px;font-weight:600;margin-bottom:14px;color:var(--accent,var(--teal));}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{
+  font-family:var(--mono);font-size:12px;padding:6px 11px;border-radius:20px;
+  background:rgba(255,255,255,0.05);border:1px solid var(--panel-border);color:var(--text-1);
+  transition:.25s;
+}
+.chip:hover{border-color:var(--accent,var(--teal));color:var(--text-0);background:rgba(255,255,255,0.09);}
+@media(max-width:900px){.skill-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.skill-grid{grid-template-columns:1fr;}}
+
+/* ---------- experience timeline ---------- */
+.timeline{position:relative;padding-left:40px;}
+.timeline::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--teal),var(--violet) 60%,transparent);}
+.t-item{position:relative;margin-bottom:64px;}
+.t-item:last-child{margin-bottom:0;}
+.t-dot{position:absolute;left:-40px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg-1);border:2px solid var(--teal);box-shadow:0 0 0 4px rgba(73,228,192,.12);}
+.t-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.t-head h3{font-family:var(--disp);font-size:21px;font-weight:600;}
+.t-head .org{color:var(--teal);font-size:14px;margin-top:4px;font-family:var(--mono);}
+.t-head .date{font-family:var(--mono);font-size:12.5px;color:var(--text-2);white-space:nowrap;padding-top:5px;}
+.t-item ul{color:var(--text-1);line-height:1.75;padding-left:20px;font-size:15px;}
+.t-item ul li{margin-bottom:8px;}
+.t-item ul li::marker{color:var(--amber);}
+
+/* ---------- projects ---------- */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;perspective:1400px;}
+.proj-card{
+  background:linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+  border:1px solid var(--panel-border);border-radius:10px;padding:30px 26px;
+  transform-style:preserve-3d;transition:transform .12s ease-out, box-shadow .3s;
+  display:flex;flex-direction:column;min-height:100%;
+}
+.proj-card:hover{box-shadow:0 30px 60px -20px rgba(0,0,0,.6);}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;}
+.proj-icon{
+  width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.05);border:1px solid var(--panel-border);font-family:var(--mono);font-size:16px;color:var(--accent,var(--teal));
+}
+.proj-link{font-family:var(--mono);font-size:12px;color:var(--text-2);display:flex;align-items:center;gap:5px;transition:.25s;}
+.proj-link:hover{color:var(--accent,var(--teal));transform:translateX(2px);}
+.proj-card h3{font-family:var(--disp);font-size:19px;font-weight:600;margin-bottom:6px;transform:translateZ(20px);}
+.proj-card .sub{color:var(--accent,var(--teal));font-size:12.5px;font-family:var(--mono);margin-bottom:16px;}
+.proj-card ul{color:var(--text-1);font-size:14px;line-height:1.7;padding-left:18px;margin-bottom:18px;flex-grow:1;}
+.proj-card ul li{margin-bottom:7px;}
+.proj-card ul li::marker{color:var(--accent,var(--teal));}
+.tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;}
+.tag{font-family:var(--mono);font-size:10.5px;padding:4px 9px;border-radius:4px;background:rgba(255,255,255,.05);color:var(--text-2);border:1px solid var(--panel-border);}
+@media(max-width:1000px){.proj-grid{grid-template-columns:1fr;}}
+
+/* ---------- patents ---------- */
+.patent-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.patent-card{
+  background:var(--panel);border:1px solid var(--panel-border);border-radius:8px;padding:26px;
+  display:flex;gap:18px;align-items:flex-start;transition:.3s;
+}
+.patent-card:hover{border-color:var(--violet);transform:translateY(-4px);}
+.patent-badge{
+  font-family:var(--mono);font-size:20px;width:46px;height:46px;flex:none;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:rgba(155,140,255,.12);color:var(--violet);border:1px solid rgba(155,140,255,.3);
+}
+.patent-card h3{font-family:var(--disp);font-size:16px;margin-bottom:6px;font-weight:600;}
+.patent-card p{color:var(--text-1);font-size:13.5px;line-height:1.6;}
+.patent-card .meta{font-family:var(--mono);font-size:11.5px;color:var(--text-2);margin-top:8px;}
+@media(max-width:800px){.patent-grid{grid-template-columns:1fr;}}
+
+/* ---------- contact / footer ---------- */
+footer{
+  position:relative;padding:120px 5vw 50px;text-align:center;overflow:hidden;
+}
+footer::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:600px;
+  background:radial-gradient(circle,rgba(73,228,192,.12),transparent 65%);pointer-events:none;
+}
+footer h2{
+  font-family:var(--disp);font-weight:700;font-size:clamp(34px,6vw,64px);letter-spacing:-.02em;position:relative;
+  background:linear-gradient(120deg,#fff, var(--teal) 60%, var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+footer p{color:var(--text-1);margin:20px auto 40px;max-width:460px;font-size:15.5px;position:relative;}
+.contact-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;position:relative;margin-bottom:70px;}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;border-top:1px solid var(--panel-border);padding-top:26px;font-family:var(--mono);font-size:12px;color:var(--text-2);position:relative;}
+
+/* mobile nav dot indicator etc handled */
+@media(max-width:640px){
+  .section-head h2{font-size:30px;}
+  section{padding:90px 6vw;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cdot"></div>
+<div class="cursor-ring" id="cring"></div>
+<div id="progress"></div>
+
+<nav id="navbar">
+  <div class="logo"><span class="dot"></span>GGV<span style="color:var(--text-2);font-weight:400;">.dev</span></div>
+  <div class="navlinks">
+    <a href="#about" class="nl">01 · About</a>
+    <a href="#skills" class="nl">02 · Stack</a>
+    <a href="#experience" class="nl">03 · Experience</a>
+    <a href="#projects" class="nl">04 · Projects</a>
+    <a href="#patents" class="nl">05 · Patents</a>
+    <a href="#contact" class="nl">06 · Contact</a>
+  </div>
+  <a href="https://drive.google.com/file/d/1jUYXH8MXhlvxF9Xa6oLjQ0n2dRGH0RNe/view?usp=sharing" target="_blank" rel="noopener" class="btn-resume">Resume ↗</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <canvas id="net-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="eyebrow">Chennai, India · B.Tech Computer Science, VIT</div>
+    <h1>Gursharath G V</h1>
+    <div class="role-line"><span id="role-text">Multi-Agent AI Architect</span><span class="cursor-blink"></span></div>
+    <p class="desc">I design orchestrator-coordinated agent systems and ship them end-to-end — from Flutter and React front ends to Postgres/Supabase data layers, RAG pipelines, and SAP ABAP RAP enterprise automation. I like turning a vague business requirement into a production feature with a clean architecture underneath.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects →</a>
+      <a href="https://drive.google.com/file/d/1jUYXH8MXhlvxF9Xa6oLjQ0n2dRGH0RNe/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ghost">Download Resume ↗</a>
+      <a href="mailto:gursharath@gmail.com" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="line"></span>Scroll</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-head reveal">
+    <div class="num">§ 01</div>
+    <h2>About</h2>
+  </div>
+  <div class="about-grid">
+    <div class="reveal">
+      <p>I'm a Computer Science undergraduate at <strong>Vellore Institute of Technology, Chennai</strong> (CGPA 8.19), building full-stack and AI-driven applications across mobile, web, and enterprise automation.</p>
+      <p>My throughline is <strong>multi-agent architecture</strong>: an orchestrator layer coordinating specialist agents — inventory, forecasting, budgeting, career analysis — each doing one job well, with outputs synthesized into a single, decision-ready brief. I've shipped that pattern three times over, on three different problem domains.</p>
+      <p>On the enterprise side, I've spent time inside <strong>SAP ABAP RAP</strong>, CDS views, and Fiori Elements, plus RPA with Pega Robotics — automating the kind of manual reporting workflows that eat up an analyst's week.</p>
+    </div>
+    <div class="info-card reveal">
+      <div class="info-row"><span>Email</span><span><a href="mailto:gursharath@gmail.com" style="color:var(--teal);">gursharath@gmail.com</a></span></div>
+      <div class="info-row"><span>Phone</span><span><a href="tel:+919790766192" style="color:var(--teal);">+91 97907 66192</a></span></div>
+      <div class="info-row"><span>Location</span><span>Chennai, Tamil Nadu, IN</span></div>
+      <div class="info-row"><span>Education</span><span>B.Tech CS, VIT Chennai</span></div>
+      <div class="info-row"><span>CGPA</span><span>8.19</span></div>
+      <div class="info-row"><span>Languages</span><span>English, Tamil, Hindi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-head reveal">
+    <div class="num">§ 02</div>
+    <h2>Stack &amp; Tooling</h2>
+  </div>
+  <div class="skill-grid">
+    <div class="skill-card reveal" style="--accent:var(--teal);">
+      <h3>Languages</h3>
+      <div class="chip-row">
+        <span class="chip">Java</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">Dart</span><span class="chip">SQL</span>
+      </div>
+    </div>
+    <div class="skill-card reveal" style="--accent:var(--violet);">
+      <h3>Frameworks &amp; Libraries</h3>
+      <div class="chip-row">
+        <span class="chip">React.js</span><span class="chip">Next.js</span><span class="chip">Flutter</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Laravel</span><span class="chip">FastAPI</span>
+      </div>
+    </div>
+    <div class="skill-card reveal" style="--accent:var(--amber);">
+      <h3>AI &amp; Machine Learning</h3>
+      <div class="chip-row">
+        <span class="chip">LLM Applications</span><span class="chip">RAG</span><span class="chip">Groq API</span><span class="chip">scikit-learn</span><span class="chip">Sentence Transformers</span>
+      </div>
+    </div>
+    <div class="skill-card reveal" style="--accent:var(--rose);">
+      <h3>Databases</h3>
+      <div class="chip-row">
+        <span class="chip">PostgreSQL / Supabase</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Firebase Firestore</span><span class="chip">Hive (NoSQL)</span><span class="chip">pgvector</span>
+      </div>
+    </div>
+    <div class="skill-card reveal" style="--accent:var(--teal);">
+      <h3>Cloud &amp; Dev Tools</h3>
+      <div class="chip-row">
+        <span class="chip">Git / GitHub</span><span class="chip">Firebase</span><span class="chip">Vercel</span><span class="chip">Postman</span><span class="chip">Figma</span><span class="chip">Android Studio</span><span class="chip">VS Code</span><span class="chip">XAMPP</span>
+      </div>
+    </div>
+    <div class="skill-card reveal" style="--accent:var(--violet);">
+      <h3>SAP &amp; Enterprise</h3>
+      <div class="chip-row">
+        <span class="chip">SAP ABAP RAP</span><span class="chip">CDS View Entities</span><span class="chip">OData V4</span><span class="chip">SAP Fiori</span><span class="chip">ADT (Eclipse)</span>
+      </div>
+    </div>
+    <div class="skill-card reveal" style="--accent:var(--amber);">
+      <h3>Automation</h3>
+      <div class="chip-row">
+        <span class="chip">Pega Robotics</span><span class="chip">Pega Robot Studio</span><span class="chip">SAP GUI Automation</span><span class="chip">Workflow &amp; Email Automation</span>
+      </div>
+    </div>
+    <div class="skill-card reveal" style="--accent:var(--rose);">
+      <h3>Methodologies</h3>
+      <div class="chip-row">
+        <span class="chip">Agile</span><span class="chip">Scrum</span><span class="chip">SDLC</span>
+      </div>
+    </div>
+    <div class="skill-card reveal" style="--accent:var(--teal);">
+      <h3>Languages Spoken</h3>
+      <div class="chip-row">
+        <span class="chip">English</span><span class="chip">Tamil</span><span class="chip">Hindi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-head reveal">
+    <div class="num">§ 03</div>
+    <h2>Experience</h2>
+  </div>
+  <div class="timeline">
+    <div class="t-item reveal">
+      <div class="t-dot"></div>
+      <div class="t-head">
+        <div>
+          <h3>SAP ABAP RAP &amp; RPA Intern</h3>
+          <div class="org">Ford Business Solutions · Chennai / Remote</div>
+        </div>
+        <div class="date">May 2026 – Jul 2026</div>
+      </div>
+      <ul>
+        <li>Built an end-to-end RPA bot using Pega Robotics to automate SAP GUI and SAP Fiori-based reporting workflows — navigation, input entry, report download, cloud storage upload, and email sharing.</li>
+        <li>Enabled one-click automation for reports such as WIP Breakdown and Unspent Reports, reducing manual effort and improving process consistency.</li>
+        <li>Developed a draft-enabled Smart Fleet Maintenance &amp; Work Order Management System using SAP ABAP RAP and ABAP Development Tools in Eclipse.</li>
+        <li>Designed custom SAP database tables and built a managed RAP parent-child business object using CDS composition for multi-item work orders.</li>
+        <li>Implemented RAP features including draft handling, determinations, validations, and custom actions; built Fiori Elements List Report / Object Page UI via CDS interface / projection views, exposed through OData V4.</li>
+      </ul>
+    </div>
+    <div class="t-item reveal">
+      <div class="t-dot"></div>
+      <div class="t-head">
+        <div>
+          <h3>Mobile App &amp; Web Development Intern</h3>
+          <div class="org">Amrithaa.com (Amudhalakshmi Systems Pvt Ltd) · Chennai</div>
+        </div>
+        <div class="date">May 2025 – Jul 2025</div>
+      </div>
+      <ul>
+        <li>Built and deployed full-stack mobile and web applications using Flutter (frontend), React.js, and Laravel/PHP (backend).</li>
+        <li>Translated client requirements into scalable app features with clean UI and responsive design across mobile and web platforms.</li>
+        <li>Integrated RESTful APIs, managed data with Firebase/MySQL, and implemented authentication.</li>
+        <li>Leveraged AI tools to accelerate development, improve code quality, and optimize feature implementation.</li>
+        <li>Collaborated in an Agile environment, contributing to UI/UX improvements and performance optimization.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-head reveal">
+    <div class="num">§ 04</div>
+    <h2>Projects</h2>
+  </div>
+  <p class="reveal" style="color:var(--text-1);font-size:15px;margin-top:-36px;margin-bottom:44px;max-width:640px;">Three multi-agent platforms built for real workflows, plus four shipped GitHub repos spanning full-stack apps and offline tooling.</p>
+  <div class="proj-grid">
+
+    <div class="proj-card reveal tilt" style="--accent:var(--teal);">
+      <div class="proj-top">
+        <div class="proj-icon">▣</div>
+        <a href="https://github.com/Gursharath/Smart-retail" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+      </div>
+      <h3>SmartRetail</h3>
+      <div class="sub">Agentic POS &amp; Inventory Intelligence Platform</div>
+      <ul>
+        <li>5-agent AI architecture (Inventory, Sales, Forecast, Profitability, Restocking) coordinated through an Orchestrator / Agent Manager to analyze store operations and persist outputs in PostgreSQL.</li>
+        <li>Executive CEO Agent synthesizing findings into structured morning briefs with prioritized actions and KPI anomalies.</li>
+        <li>Cross-platform POS with barcode scanning, GST-compliant invoicing, and a RAG-powered retail copilot.</li>
+        <li>PostgreSQL Row-Level Security (RLS) enforcing secure per-user data isolation across 12+ database tables.</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Flutter</span><span class="tag">Supabase</span><span class="tag">Groq · Llama 3.3 70B</span><span class="tag">BLoC</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal tilt" style="--accent:var(--violet);">
+      <div class="proj-top">
+        <div class="proj-icon">◈</div>
+        <a href="https://github.com/Gursharath/Ai-Expence-Tracker" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+      </div>
+      <h3>SmartExpense AI</h3>
+      <div class="sub">Agentic Financial Copilot</div>
+      <ul>
+        <li>Multi-agent financial assistant (Spending, Budget, Savings, Forecasting, Subscription agents) coordinated through an orchestration layer and summarized by a Financial Coach agent.</li>
+        <li>OCR-powered receipt scanning with automatic expense extraction and voice interaction via the Web Speech API.</li>
+        <li>Persistent AI memory and automated financial report generation with email delivery via Resend.</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Next.js 15</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">Groq</span><span class="tag">Zustand</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal tilt" style="--accent:var(--amber);">
+      <div class="proj-top">
+        <div class="proj-icon">◎</div>
+        <a href="https://github.com/Gursharath/Ai-Careercopilot" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+      </div>
+      <h3>AI Career Copilot</h3>
+      <div class="sub">Multi-Agent Career Intelligence Platform</div>
+      <ul>
+        <li>Planner → executor → synthesizer multi-agent pipeline with real-time Server-Sent Events, orchestrating resume parsing, GitHub analysis, labor-market analysis, and RAG retrieval.</li>
+        <li>FastAPI ML microservice using TF-IDF, Logistic Regression, and Sentence Transformers for career prediction and semantic search.</li>
+        <li>Supabase + pgvector data model for user profiles, AI history, and semantic memory enabling RAG across previous interactions.</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">Supabase</span><span class="tag">Groq</span><span class="tag">scikit-learn</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal tilt" style="--accent:var(--rose);">
+      <div class="proj-top">
+        <div class="proj-icon">✦</div>
+        <a href="https://github.com/Gursharath/Ai-learningapp" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+      </div>
+      <h3>LearnFlow AI</h3>
+      <div class="sub">Offline-First AI Study Platform</div>
+      <ul>
+        <li>Multi-agent orchestrator routes questions to a Knowledge Agent (RAG over your own docs), Motivation Agent, Quiz Agent, and Revision Agent — with Groq handling intent classification and zero manual routing.</li>
+        <li>Full Leitner spaced-repetition flashcard system (boxes 1–5) with 3D card-flip animations and auto-generated decks.</li>
+        <li>RAG document chat over PDFs/text via <code>all-MiniLM-L6-v2</code> embeddings in pgvector (HNSW index, cosine distance), with offline keyword-match fallback.</li>
+        <li>Vocal mock interviews scored on accuracy, communication, and confidence; adaptive MCQ engine; study planner with Pomodoro tracking.</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Flutter</span><span class="tag">Riverpod</span><span class="tag">Supabase · pgvector</span><span class="tag">Groq · Llama 3.3 70B</span><span class="tag">Hive</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal tilt" style="--accent:var(--teal);">
+      <div class="proj-top">
+        <div class="proj-icon">◇</div>
+        <a href="https://github.com/Gursharath/Mailmind-AI" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+      </div>
+      <h3>MailMind AI</h3>
+      <div class="sub">AI Chief of Staff for Your Inbox</div>
+      <ul>
+        <li>Connects to Gmail via read-only OAuth 2.0 and runs a 16-step AI orchestrator — fetch, thread-grouping, urgency detection, deadline and meeting extraction, bill/subscription scanning — fully automated per run.</li>
+        <li>Groq/Llama 3.3 completion synthesizes everything into a single executive report: immediate-attention items, waiting-for-reply threads, and five prioritized next actions.</li>
+        <li>Three-layer resilient JSON parser (direct decode → markdown-fence strip → emoji/heading regex) so the report renders even when the LLM output isn't clean JSON.</li>
+        <li>Apple-inspired glassmorphic UI with an AI chat layer over inbox memory and one-tap PDF export.</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Flutter</span><span class="tag">Gmail API</span><span class="tag">Groq · Llama 3.3 70B</span><span class="tag">Riverpod</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal tilt" style="--accent:var(--violet);">
+      <div class="proj-top">
+        <div class="proj-icon">▤</div>
+        <a href="https://github.com/Gursharath/Ai-Dataanalyst" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+      </div>
+      <h3>Vantage Data Analyst</h3>
+      <div class="sub">Client-Side AI Business Intelligence Workspace</div>
+      <ul>
+        <li>Upload a CSV and an in-browser AlaSQL engine loads it into memory — dashboards, statistics, forecasting, and cleaning all run locally with zero server round-trip.</li>
+        <li>Autonomous ReAct agent (Groq Llama 3) reasons step-by-step over a typed tool deck — <code>executeSQL</code>, <code>detectAnomalies</code>, <code>runForecast</code> — with a fully visible thought/action/observation log.</li>
+        <li>Correlation mining, Z-score outlier scans, and category-bias detection auto-surface insights; three forecasting models (OLS, Holt's Linear, Holt-Winters) with confidence bands and a what-if sandbox.</li>
+        <li>Falls back to a local heuristic analyst when no API key is configured, so the core experience never hard-fails offline.</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">AlaSQL</span><span class="tag">Recharts</span><span class="tag">Groq</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal tilt" style="--accent:var(--amber);">
+      <div class="proj-top">
+        <div class="proj-icon">🎓</div>
+        <a href="https://github.com/Gursharath/GPA_CGPA_Calculator" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+      </div>
+      <h3>GPA &amp; CGPA Calculator</h3>
+      <div class="sub">Offline Academic Planning App</div>
+      <ul>
+        <li>Grade- and credit-weighted GPA calculator plus multi-semester CGPA tracking, fully offline with Hive local storage.</li>
+        <li>Target GPA predictor tells you exactly what score you need this semester to hit a desired CGPA.</li>
+        <li>GPA trend graph across semesters built with <code>fl_chart</code>, wrapped in a futuristic dark UI set in Orbitron.</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Flutter</span><span class="tag">Hive</span><span class="tag">fl_chart</span><span class="tag">Material 3</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PATENTS -->
+<section id="patents">
+  <div class="section-head reveal">
+    <div class="num">§ 05</div>
+    <h2>Patents &amp; Certifications</h2>
+  </div>
+  <div class="patent-grid">
+    <a href="https://drive.google.com/file/d/1xJwcvA9u81zEJhxNwMi7pzK5c-eVrNsw/view?usp=sharing" target="_blank" rel="noopener" class="patent-card reveal">
+      <div class="patent-badge">℗</div>
+      <div>
+        <h3>Aquatic Energy Harvesting System and Method Thereof</h3>
+        <p>Published Patent Application (India) — Co-Inventor</p>
+        <div class="meta">Publication No. IN202641047172 A1 · 2026 · View filing ↗</div>
+      </div>
+    </a>
+    <a href="https://drive.google.com/file/d/1pRuHo020MZTziOLNVYwRIC8qGdy9bU-5/view?usp=sharing" target="_blank" rel="noopener" class="patent-card reveal">
+      <div class="patent-badge">✓</div>
+      <div>
+        <h3>Postman API Fundamentals — Student Expert</h3>
+        <p>Certification covering REST API design, testing, and collaboration workflows in Postman.</p>
+        <div class="meta">View certificate ↗</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<footer id="contact">
+  <div class="eyebrow" style="justify-content:center;">Say hello</div>
+  <h2>Let's build something<br>worth orchestrating.</h2>
+  <p>Open to internships and full-time roles in software engineering, AI/agentic systems, and enterprise automation.</p>
+  <div class="contact-links">
+    <a href="mailto:gursharath@gmail.com" class="btn btn-primary">gursharath@gmail.com</a>
+    <a href="tel:+919790766192" class="btn btn-ghost">+91 97907 66192</a>
+    <a href="https://linkedin.com/in/gursharath-g-v-770115290/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+    <a href="https://github.com/Gursharath" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Gursharath G V</span>
+    <span>Built with HTML, CSS &amp; Canvas — no template.</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- custom cursor ---------- */
+const cdot=document.getElementById('cdot'), cring=document.getElementById('cring');
+let mx=0,my=0,rx=0,ry=0;
+window.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cdot.style.left=mx+'px';cdot.style.top=my+'px';
+});
+function loopCursor(){
+  rx+=(mx-rx)*0.18; ry+=(my-ry)*0.18;
+  cring.style.left=rx+'px'; cring.style.top=ry+'px';
+  requestAnimationFrame(loopCursor);
+}
+loopCursor();
+document.querySelectorAll('a,button,.chip,.proj-card,.skill-card,.patent-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cring.classList.add('big'));
+  el.addEventListener('mouseleave',()=>cring.classList.remove('big'));
+});
+
+/* ---------- scroll progress + nav state ---------- */
+const navbar=document.getElementById('navbar');
+const progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  progress.style.width=pct+'%';
+  navbar.classList.toggle('scrolled', h.scrollTop>40);
+});
+
+/* ---------- active nav link ---------- */
+const navLinks=document.querySelectorAll('.nl');
+const sections=document.querySelectorAll('section, .hero');
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      const id=en.target.id;
+      navLinks.forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+id));
+    }
+  });
+},{rootMargin:'-45% 0px -45% 0px'});
+sections.forEach(s=>{if(s.id) obs.observe(s);});
+
+/* ---------- reveal on scroll ---------- */
+const revealObs=new IntersectionObserver((entries)=>{
+  entries.forEach((en,i)=>{
+    if(en.isIntersecting){
+      setTimeout(()=>en.target.classList.add('in'), i*40);
+      revealObs.unobserve(en.target);
+    }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+/* ---------- role text rotator ---------- */
+const roles=["Multi-Agent AI Architect","Full-Stack Engineer","SAP ABAP RAP Developer","RAG & LLM Application Builder","Enterprise Automation Engineer"];
+const roleEl=document.getElementById('role-text');
+let ri=0;
+function typeRole(){
+  const word=roles[ri];
+  let ci=0;
+  roleEl.textContent='';
+  const typeInt=setInterval(()=>{
+    roleEl.textContent=word.slice(0,ci+1);
+    ci++;
+    if(ci===word.length){
+      clearInterval(typeInt);
+      setTimeout(eraseRole, 1600);
+    }
+  },40);
+}
+function eraseRole(){
+  const word=roleEl.textContent;
+  let ci=word.length;
+  const eraseInt=setInterval(()=>{
+    roleEl.textContent=word.slice(0,ci-1);
+    ci--;
+    if(ci===0){
+      clearInterval(eraseInt);
+      ri=(ri+1)%roles.length;
+      setTimeout(typeRole, 300);
+    }
+  },25);
+}
+typeRole();
+
+/* ---------- 3D tilt on project cards ---------- */
+document.querySelectorAll('.tilt').forEach(card=>{
+  card.addEventListener('mousemove', e=>{
+    const r=card.getBoundingClientRect();
+    const x=e.clientX-r.left, y=e.clientY-r.top;
+    const cx=r.width/2, cy=r.height/2;
+    const rotY=((x-cx)/cx)*8;
+    const rotX=-((y-cy)/cy)*8;
+    card.style.transform=`rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(0)`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='rotateX(0deg) rotateY(0deg)';
+  });
+});
+
+/* ---------- hero agent-network canvas ---------- */
+const canvas=document.getElementById('net-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,DPR=Math.min(window.devicePixelRatio||1,2);
+function resize(){
+  W=canvas.clientWidth; H=canvas.clientHeight;
+  canvas.width=W*DPR; canvas.height=H*DPR;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+window.addEventListener('resize',resize);
+
+const colors=['#49E4C0','#9B8CFF','#F5A93F','#F0678C'];
+let orchestrator, agents=[], mouse={x:-999,y:-999};
+
+function initNetwork(){
+  resize();
+  orchestrator={x:W*0.62,y:H*0.5,r:9,label:'ORCHESTRATOR'};
+  agents=[];
+  const labels=['Inventory','Sales','Forecast','Profitability','Restocking','RAG'];
+  const n=labels.length;
+  for(let i=0;i<n;i++){
+    const angle=(i/n)*Math.PI*2 + 0.3;
+    const dist=Math.min(W,H)*0.30 + (i%2)*22;
+    agents.push({
+      x:orchestrator.x+Math.cos(angle)*dist,
+      y:orchestrator.y+Math.sin(angle)*dist,
+      baseX:orchestrator.x+Math.cos(angle)*dist,
+      baseY:orchestrator.y+Math.sin(angle)*dist,
+      r:5,
+      label:labels[i],
+      color:colors[i%colors.length],
+      phase:Math.random()*Math.PI*2,
+      pulse:Math.random()
+    });
+  }
+}
+window.addEventListener('mousemove', e=>{
+  const r=canvas.getBoundingClientRect();
+  mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top;
+});
+window.addEventListener('mouseleave',()=>{mouse.x=-999;mouse.y=-999;});
+
+let t=0;
+function drawNetwork(){
+  t+=0.012;
+  ctx.clearRect(0,0,W,H);
+
+  // faint background grid dots
+  ctx.fillStyle='rgba(255,255,255,0.035)';
+  const gap=42;
+  for(let x=0;x<W;x+=gap){for(let y=0;y<H;y+=gap){ctx.fillRect(x,y,1,1);}}
+
+  // gentle drift + slight mouse parallax
+  agents.forEach((a,i)=>{
+    a.x=a.baseX + Math.sin(t+a.phase)*10 + (mouse.x-W/2)*0.01;
+    a.y=a.baseY + Math.cos(t*0.8+a.phase)*10 + (mouse.y-H/2)*0.01;
+  });
+  const ox=orchestrator.x + Math.sin(t*0.5)*4;
+  const oy=orchestrator.y + Math.cos(t*0.4)*4;
+
+  // connections with traveling pulse
+  agents.forEach((a,i)=>{
+    ctx.strokeStyle='rgba(255,255,255,0.10)';
+    ctx.lineWidth=1;
+    ctx.beginPath();
+    ctx.moveTo(ox,oy);
+    ctx.lineTo(a.x,a.y);
+    ctx.stroke();
+
+    const p=(t*0.4 + i*0.3)%1;
+    const px=ox+(a.x-ox)*p;
+    const py=oy+(a.y-oy)*p;
+    ctx.beginPath();
+    ctx.arc(px,py,2.4,0,Math.PI*2);
+    ctx.fillStyle=a.color;
+    ctx.shadowColor=a.color; ctx.shadowBlur=8;
+    ctx.fill();
+    ctx.shadowBlur=0;
+  });
+
+  // agent nodes
+  agents.forEach(a=>{
+    ctx.beginPath();
+    ctx.arc(a.x,a.y,a.r+2,0,Math.PI*2);
+    ctx.fillStyle=a.color+'22';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(a.x,a.y,a.r,0,Math.PI*2);
+    ctx.fillStyle=a.color;
+    ctx.shadowColor=a.color;ctx.shadowBlur=10;
+    ctx.fill();
+    ctx.shadowBlur=0;
+
+    ctx.font='11px "JetBrains Mono", monospace';
+    ctx.fillStyle='rgba(255,255,255,0.55)';
+    ctx.textAlign = a.x < ox ? 'right':'left';
+    ctx.fillText(a.label, a.x + (a.x<ox?-11:11), a.y+4);
+  });
+
+  // orchestrator node
+  ctx.beginPath();
+  ctx.arc(ox,oy,orchestrator.r+8,0,Math.PI*2);
+  ctx.strokeStyle='rgba(73,228,192,0.25)';
+  ctx.lineWidth=1;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(ox,oy,orchestrator.r,0,Math.PI*2);
+  ctx.fillStyle='#49E4C0';
+  ctx.shadowColor='#49E4C0';ctx.shadowBlur=18;
+  ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.font='600 11px "JetBrains Mono", monospace';
+  ctx.fillStyle='rgba(255,255,255,0.8)';
+  ctx.textAlign='center';
+  ctx.fillText('ORCHESTRATOR', ox, oy-22);
+
+  requestAnimationFrame(drawNetwork);
+}
+initNetwork();
+drawNetwork();
+</script>
+</body>
+</html>
